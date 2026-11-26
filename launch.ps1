@@ -12,7 +12,14 @@ trap {
 }
 . (Join-Path $root 'runtime-utils.ps1')
 $config = Get-Content -LiteralPath (Join-Path $root 'machine.json') -Raw | ConvertFrom-Json
-if (-not (Test-Path -LiteralPath $config.node -PathType Leaf)) { throw 'Node.js path is unavailable. Run install.ps1 again.' }
+if (-not (Test-Path -LiteralPath $config.node -PathType Leaf)) {
+  $nodeCandidates=@((Get-Command node.exe -ErrorAction SilentlyContinue).Source,(Join-Path $env:USERPROFILE '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe'))
+  try { foreach($runtimePackage in @(Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Descending)) { $nodeCandidates+=Join-Path $runtimePackage.InstallLocation 'dependencies/node/bin/node.exe' } } catch {}
+  $resolvedNode=$null
+  foreach($candidate in $nodeCandidates){if($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)){try{$major=& $candidate -p 'Number(process.versions.node.split(".")[0])';if($LASTEXITCODE -eq 0 -and [int]$major -ge 22){$resolvedNode=$candidate;break}}catch{}}}
+  if(-not $resolvedNode){throw 'Node.js 22+ is unavailable. Run install.ps1 again.'}
+  $config.node=$resolvedNode
+}
 $lockPath = Join-Path $dataRoot 'runtime.lock'
 if (Test-Path -LiteralPath $lockPath) {
   try {
@@ -51,3 +58,4 @@ $backend=Start-Process -FilePath $config.node -ArgumentList $arguments -WindowSt
 Start-Sleep -Milliseconds 800
 if($backend.HasExited){throw "QuotaCorner backend exited. See $(Join-Path $dataRoot 'error.log')"}
 Remove-Item -LiteralPath (Join-Path $dataRoot 'launcher-error.log') -Force -ErrorAction SilentlyContinue
+
