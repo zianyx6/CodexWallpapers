@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>花信来时</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="spring">
+  <main id="stage">
+    <section hidden id="console" aria-label="本地工作概览">
+      <header>
+        <h1>花信来时</h1>
+        <div class="connection"><i id="dot"></i><span id="connection">连接本地数据…</span><time id="clock"></time></div>
+      </header>
+      <section class="quotas" id="quotas" aria-label="剩余额度"></section>
+      <section class="sessions">
+        <div class="section-title"><h2>会话动态 <span id="count"></span></h2><span id="paging"></span></div>
+        <div class="columns"><span>项目 / 当前状态</span><span>累计 Token</span><span>上下文占用</span><span>缓存命中</span></div>
+        <div id="rows"></div>
+      </section>
+      <footer><span id="source">等待读取本地日志</span><span>上下文与缓存取自最近一次调用</span></footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

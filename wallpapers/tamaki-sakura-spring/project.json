@@ -1,0 +1,17 @@
+{
+  "title": "Tamaki Sakura · 花信来时",
+  "type": "web",
+  "file": "index.html",
+  "preview": "cover.jpg",
+  "description": "玉树樱抱着书站在樱花道上，小兔趴在她头顶。打开「显示 Codex 用量」，河畔木牌会显示剩余额度、重置时间和最近的会话。",
+  "general": {
+    "properties": {
+      "showusage": {
+        "type": "bool",
+        "value": false,
+        "text": "显示 Codex 用量",
+        "order": 1
+      }
+    }
+  }
+}

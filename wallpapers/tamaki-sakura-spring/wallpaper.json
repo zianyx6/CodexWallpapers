@@ -1,0 +1,11 @@
+{
+  "runtimeFiles": ["project.json", "index.html", "app.js", "style.css", "cover.jpg", "art.png", "scene.png"],
+  "dependencies": {
+    "liveData": {
+      "id": "codexwallpapers-companion",
+      "protocol": 2,
+      "snapshotVersion": 1,
+      "optional": true
+    }
+  }
+}

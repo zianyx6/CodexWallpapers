@@ -6,7 +6,11 @@
 
 [![GPT 龙娘在桌前写字，全息屏显示虚构的会话示例。点击查看壁纸。](wallpapers/dragon-desk/example.jpg)](wallpapers/dragon-desk/)
 
-**GPT 龙娘 · 工作概览** 是当前收录的第一张壁纸。屏幕显示五小时与每周剩余额度、重置时间、项目动态、累计 Token、上下文占用和缓存命中率。具体额度窗口由本机日志决定。[下载壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true) · [安装与作品说明](wallpapers/dragon-desk/)
+**GPT 龙娘 · 工作概览** 在全息屏上显示五小时与每周剩余额度、重置时间、项目动态、累计 Token、上下文占用和缓存命中率。具体额度窗口由本机日志决定。[下载壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true) · [安装与作品说明](wallpapers/dragon-desk/)
+
+[![花信来时，玉树樱站在樱花树下，河畔木牌显示示例用量](wallpapers/tamaki-sakura-spring/example.jpg)](wallpapers/tamaki-sakura-spring/)
+
+**花信来时 · Tamaki Sakura** 默认是一张樱花河岸插画。在壁纸属性中打开「显示 Codex 用量」，就能从河边的木牌上查看自己的额度和会话。[下载壁纸 ZIP](wallpapers/tamaki-sakura-spring/tamaki-sakura-spring.zip?raw=true) · [安装与作品说明](wallpapers/tamaki-sakura-spring/)
 
 ## 想显示自己的数据？
 
