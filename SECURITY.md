@@ -1,9 +1,5 @@
-# Security
+# 本地数据与问题反馈
 
-QuotaCorner is an unofficial local desktop customization. Its CDP connection can access the client renderer. Only run a copy you trust; never bind the debugging endpoint to a network interface.
+壁纸通过 `127.0.0.1:47831` 获取当前 Windows 用户的本地 Codex 会话统计。快照包含项目末级目录名、会话标识、操作类别和用量。本机其他程序也可能访问该端口。
 
-No API key is needed. QuotaCorner does not read authentication-file contents, send chat messages, perform automatic continuation, request community forecasts, or update itself. The official Codex CLI owns authentication and network requests for subscription data. Session metrics are derived locally from session logs.
-
-The runtime package contains JavaScript and PowerShell/VBS source, not bundled executables. Node.js and the installed official client are required. User-specific executable paths and runtime files are excluded from Git and release archives.
-
-For a suspected vulnerability, contact the repository owner privately through their GitHub profile if a private channel is available. Do not post tokens, account responses or private chat logs in issues.
+公开问题或截图时，请用示例数据替换项目名、会话标识及其他私人信息。旧客户端插件的调试连接说明见[旧版安全文档](legacy/QuotaCorner/SECURITY.md)。

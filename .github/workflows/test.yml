@@ -1,35 +1,29 @@
-name: Windows checks
-on:
-  push:
-  pull_request:
+name: Wallpaper and companion checks
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
+  windows:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
-          cache: npm
-      - run: npm ci --ignore-scripts --no-fund
-      - run: npm run check
-      - run: npm test
-      - name: Test runtime recovery in Windows PowerShell
-        shell: powershell
-        run: .\tests\runtime-utils.ps1
-      - name: Test runtime recovery in PowerShell 7
-        shell: pwsh
-        run: .\tests\runtime-utils.ps1
-      - name: Parse PowerShell scripts
+          node-version: 22
+      - name: Check collector and on-demand refresh
+        run: node --test wallpaper-companion/collector.test.mjs wallpaper-companion/companion.test.mjs
+      - name: Check wallpaper entry points and preview images
         shell: pwsh
         run: |
-          Get-ChildItem *.ps1 | ForEach-Object {
-            $tokens=$null; $errors=$null
-            [void][Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors)
-            if ($errors.Count) { throw $errors[0] }
+          foreach ($wallpaper in Get-ChildItem wallpapers -Directory) {
+            $manifest = Get-Content (Join-Path $wallpaper.FullName 'project.json') -Raw | ConvertFrom-Json
+            foreach ($asset in @($manifest.file, $manifest.preview)) {
+              if (-not $asset -or -not (Test-Path -LiteralPath (Join-Path $wallpaper.FullName $asset) -PathType Leaf)) {
+                throw "Missing wallpaper asset in $($wallpaper.Name): $asset"
+              }
+            }
+            foreach ($script in Get-ChildItem $wallpaper.FullName -Filter *.js) {
+              node --check $script.FullName
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
           }

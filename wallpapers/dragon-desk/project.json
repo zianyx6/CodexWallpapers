@@ -1,0 +1,19 @@
+{
+  "title": "GPT 龙娘 · 工作概览",
+  "description": "银发龙娘在窗前写字，身后的全息屏显示 Codex 剩余额度、重置时间与各会话的 Token、上下文和缓存命中率。可用的额度窗口由本机日志决定。\n\n首次使用实时数据，请从下载壁纸的 GitHub 仓库进入 wallpaper-companion 目录，安装一次本地采集器。之后选择壁纸即会自动读取，约每 5 秒更新。\n\n背景插画使用 AI 生成并调整。角色为社区 GPT 龙娘的同人演绎。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "properties": {
+      "panelopacity": {
+        "text": "数据文字不透明度",
+        "type": "slider",
+        "value": 100,
+        "min": 35,
+        "max": 100,
+        "order": 1
+      }
+    }
+  }
+}
