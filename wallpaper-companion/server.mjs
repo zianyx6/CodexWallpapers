@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Collector } from './collector.mjs';
+import { createLiveQuota } from './live-quota.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = 47831;
@@ -19,15 +20,17 @@ const files = new Map([
 
 // Wallpaper Engine requests /snapshot when opened, then every five seconds.
 // No filesystem discovery or log reads run between requests.
-export function demandReader(makeCollector = () => new Collector(), now = Date.now) {
+export function demandReader(makeCollector = () => new Collector(), now = Date.now, account = createLiveQuota()) {
   let collector;
   let snapshot;
   let nextReadAt = 0;
   return {
     read() {
-      if (!snapshot || now() >= nextReadAt) {
+      const at = now();
+      const live = account.read();
+      if (!snapshot || at >= nextReadAt) {
         collector ??= makeCollector();
-        nextReadAt = now() + 4500;
+        nextReadAt = at + 4500;
         try {
           snapshot = collector.collect();
         } catch {
@@ -35,9 +38,23 @@ export function demandReader(makeCollector = () => new Collector(), now = Date.n
           snapshot = { ...snapshot, collectorError: true };
         }
       }
-      return snapshot;
+      // Keep a whole account pool together. A Pro plan may have only a weekly window.
+      const logs = snapshot.quota;
+      const useAccount = live && (at - live.observedAt < 60000 || live.observedAt >= (logs?.observedAt ?? 0));
+      const reading = useAccount ? live : logs;
+      if (!reading) return snapshot;
+      const quota = { ...reading };
+      for (const window of ['fiveHour', 'weekly']) {
+        if (!quota[window]) continue;
+        const windowMs = (window === 'fiveHour' ? 300 : 10080) * 60000;
+        const expiresAt = quota[window].resetsAt ?? (quota.observedAt + windowMs);
+        if (expiresAt <= at) quota[window] = null;
+      }
+      return { ...snapshot, quota, quotaSource: useAccount ? 'account' : 'log',
+        source: useAccount ? 'Codex 账户额度' : '本地 Codex 会话日志' };
     },
     idle() {
+      account.idle();
       collector = undefined;
       snapshot = undefined;
       nextReadAt = 0;
@@ -83,7 +100,7 @@ export function createCompanionServer(snapshots = demandReader()) {
     stream.on('error', () => { if (!res.headersSent) res.writeHead(404); res.end(); });
     stream.on('open', () => { res.writeHead(200, { 'Content-Type': item[1] }); stream.pipe(res); });
   });
-  server.on('close', () => clearTimeout(releaseTimer));
+  server.on('close', () => { clearTimeout(releaseTimer); snapshots.idle(); });
   return server;
 }
 

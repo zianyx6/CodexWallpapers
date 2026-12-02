@@ -6,7 +6,7 @@
 
 [![GPT 龙娘在桌前写字，全息屏显示虚构的会话示例。点击查看壁纸。](wallpapers/dragon-desk/example.jpg)](wallpapers/dragon-desk/)
 
-**GPT 龙娘 · 工作概览** 在全息屏上显示五小时与每周剩余额度、重置时间、项目动态、累计 Token、上下文占用和缓存命中率。具体额度窗口由本机日志决定。[下载壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true) · [安装与作品说明](wallpapers/dragon-desk/)
+**GPT 龙娘 · 工作概览** 在全息屏上显示五小时与每周剩余额度、重置时间、项目动态、累计 Token、上下文占用和缓存命中率。可用额度窗口由当前 Codex 账户决定。[下载壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true) · [安装与作品说明](wallpapers/dragon-desk/)
 
 [![花信来时，玉树樱站在樱花树下，河畔木牌显示示例用量](wallpapers/tamaki-sakura-spring/example.jpg)](wallpapers/tamaki-sakura-spring/)
 

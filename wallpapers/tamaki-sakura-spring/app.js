@@ -79,7 +79,8 @@ SOFTWARE.
     if (reading) value.append(element('small', '', '%'));
     head.append(element('h2', '', label), value);
     let detail = '等待本地数据服务';
-    if (snapshot) detail = reading ? countdown(reading.resetsAt) : '当前日志未提供此额度';
+    if (snapshot) detail = reading ? countdown(reading.resetsAt)
+      : snapshot.quotaSource === 'account' ? '账户未返回此窗口的有效额度' : '暂无此窗口的有效额度记录';
     card.append(head, progress(reading?.remaining), element('div', 'reset', detail));
     return card;
   }

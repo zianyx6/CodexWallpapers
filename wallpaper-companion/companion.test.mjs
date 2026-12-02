@@ -9,7 +9,7 @@ test('no log reads at startup or between wallpaper requests; multiple displays s
   const state = demandReader(() => {
     instances++;
     return { collect() { return { count: ++reads }; } };
-  }, () => at);
+  }, () => at, { read: () => null, idle() {} });
   assert.equal(instances, 0);
   assert.equal(state.read().count, 1);
   at = 2500;
@@ -21,6 +21,30 @@ test('no log reads at startup or between wallpaper requests; multiple displays s
   assert.equal(reads, 2);
   assert.equal(state.read().count, 3);
   assert.equal(instances, 2);
+});
+
+test('account reads work without a new log entry, expire at reset, and fall back to a newer log after a missed refresh', () => {
+  let at = 100000;
+  let account = null;
+  const logs = { observedAt: 95000, fiveHour: { remaining: 80, resetsAt: 999999 }, weekly: { remaining: 55, resetsAt: 999999 } };
+  let idle = false;
+  const reader = demandReader(() => ({collect: () => ({quota: logs, sessions: []})}), () => at,
+    {read: () => account, idle: () => { idle = true; }});
+  assert.equal(reader.read().quotaSource, 'log');
+  account = { observedAt: at + 100, fiveHour: null, weekly: { remaining: 0, resetsAt: 110000 } };
+  at += 200;
+  assert.equal(reader.read().quotaSource, 'account');
+  assert.deepEqual(reader.read().quota, account);
+  at = 110000;
+  assert.equal(reader.read().quota.weekly, null);
+  logs.observedAt = 155000;
+  at = 170000;
+  assert.equal(reader.read().quotaSource, 'log');
+  assert.equal(reader.read().quota.weekly.remaining, 55);
+  account = { observedAt: at, fiveHour: null, weekly: null };
+  assert.deepEqual(reader.read().quota, account);
+  reader.idle();
+  assert.equal(idle, true);
 });
 
 test('launcher health probes never hydrate the collector', async () => {

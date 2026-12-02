@@ -13,7 +13,7 @@ $entryPoint = Join-Path $folder 'server.mjs'
 $expected = '^\s*(?:"[^"]*node\.exe"|\S*node\.exe)\s+"?' + [regex]::Escape($entryPoint) + '"?\s*$'
 Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -match $expected } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -ErrorAction SilentlyContinue }
-foreach ($name in @('server.mjs', 'collector.mjs', 'Launch-Companion.ps1', 'Uninstall-Companion.ps1')) {
+foreach ($name in @('server.mjs', 'collector.mjs', 'live-quota.mjs', 'Launch-Companion.ps1', 'Uninstall-Companion.ps1')) {
     $file = Join-Path $folder $name
     if (Test-Path -LiteralPath $file -PathType Leaf) { Remove-Item -LiteralPath $file }
 }

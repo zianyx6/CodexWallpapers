@@ -10,7 +10,7 @@ $link = $wshell.CreateShortcut($linkPath)
 if ((Test-Path -LiteralPath $linkPath) -and ($link.TargetPath -ne $shellPath -or $link.Arguments -ne $launchArguments)) {
     throw 'Another startup shortcut already uses the name Dragon Desk Companion.'
 }
-$files = @('server.mjs', 'collector.mjs', 'Launch-Companion.ps1', 'Uninstall-Companion.ps1')
+$files = @('server.mjs', 'collector.mjs', 'live-quota.mjs', 'Launch-Companion.ps1', 'Uninstall-Companion.ps1')
 foreach ($name in $files) {
     if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $name) -PathType Leaf)) { throw "Missing package file: $name" }
 }
