@@ -4,8 +4,8 @@
   const formatTokens = new Intl.NumberFormat('en', {notation: 'compact', maximumFractionDigits: 1});
   const formatTime = new Intl.DateTimeFormat('zh-CN', {hour: '2-digit', minute: '2-digit', hour12: false});
   const windows = [
-    ['fiveHour', '五小时剩余额度', '#94e5cd'],
-    ['weekly', '每周剩余额度', '#ccb3fa'],
+    ['fiveHour', '五小时剩余额度', 'var(--five-hour-accent, #94e5cd)'],
+    ['weekly', '每周剩余额度', 'var(--weekly-accent, #ccb3fa)'],
   ];
 
   let snapshot = null;
@@ -130,7 +130,7 @@
       });
       if (response.ok) {
         const result = await response.json();
-        if (Array.isArray(result.sessions) && Number.isFinite(result.generatedAt)) {
+        if (result.version === 1 && Array.isArray(result.sessions) && Number.isFinite(result.generatedAt)) {
           snapshot = result;
           lastSuccess = Date.now();
         }

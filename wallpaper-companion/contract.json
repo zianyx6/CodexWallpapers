@@ -1,0 +1,10 @@
+{
+  "id": "codexwallpapers-companion",
+  "transport": "http",
+  "origin": "http://127.0.0.1:47831",
+  "protocol": 2,
+  "health": "/health",
+  "snapshot": "/snapshot",
+  "snapshotVersion": 1,
+  "pollIntervalMs": 5000
+}

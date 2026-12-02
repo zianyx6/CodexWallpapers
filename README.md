@@ -1,27 +1,23 @@
 # CodexWallpapers
 
-在 Windows 桌面上看 Codex 还剩多少额度，以及各个会话正在做什么。从这里下载壁纸，用 Wallpaper Engine（小红车）打开。实时数字来自自己电脑上的采集器。
+在 Windows 桌面上看 Codex 的剩余额度和会话用量。选一张现成的 Wallpaper Engine 壁纸，也可以拉取仓库，让 AI 根据你想要的场景制作一张。
 
-## 壁纸目录
+**[浏览壁纸](https://zianyx6.github.io/CodexWallpapers/wallpapers/)** · **[提交壁纸](https://zianyx6.github.io/CodexWallpapers/wallpapers/submit.html)** · **[用 AI 制作](.agents/skills/create-codex-wallpaper/)**
 
-### GPT 龙娘 · 工作概览
+[![GPT 龙娘在桌前写字，全息屏显示虚构的会话示例。点击查看壁纸。](wallpapers/dragon-desk/example.jpg)](wallpapers/dragon-desk/)
 
-[![银发龙娘坐在电脑前写字，全息屏显示额度与会话用量。画面使用演示数据。](wallpapers/dragon-desk/example.jpg)](wallpapers/dragon-desk/)
+**GPT 龙娘 · 工作概览** 是当前收录的第一张壁纸。屏幕显示五小时与每周剩余额度、重置时间、项目动态、累计 Token、上下文占用和缓存命中率。具体额度窗口由本机日志决定。[下载壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true) · [安装与作品说明](wallpapers/dragon-desk/)
 
-龙娘身后的全息屏用薄荷绿和浅紫色分别显示五小时、每周剩余额度及重置倒计时。下方按会话显示项目名、当前操作、累计 Token、上下文占用和缓存命中率，每 5 秒刷新。可用的额度窗口取决于 Codex 日志，缺少读数时显示「—」。
+## 想显示自己的数据？
 
-**[下载龙娘壁纸 ZIP](wallpapers/dragon-desk/DragonDesk-Wallpaper.zip?raw=true)** · [壁纸安装说明与源码](wallpapers/dragon-desk/) · [下载采集器 ZIP](wallpaper-companion/DragonDesk-Companion.zip?raw=true)
+下载壁纸后，把解压目录中的 `index.html` 拖到小红车编辑器的「创建壁纸」上并应用。壁纸和实时数据采集器分别分发。只看画面可以直接使用；要看实时用量，在本机安装一次共享采集器，之后所有兼容壁纸都能自动读取。已安装过的用户可以直接换壁纸。[下载采集器](wallpaper-companion/DragonDesk-Companion.zip?raw=true) · [安装、免安装试用与卸载](wallpaper-companion/) · [接口说明](wallpaper-companion/API.md)
 
-**工坊状态（2026-12-02）**　Wallpaper Engine 开发者已将这张壁纸的工坊条目标记为「不兼容」。Steam 通知没有说明具体原因。目前通过本仓库提供本地 Web 壁纸包。
+## 做一张自己的
 
-## 第一次使用
+克隆仓库，在仓库根目录打开 Codex，调用 `$create-codex-wallpaper` 并描述场景。例如：
 
-1. 下载并解压壁纸 ZIP，把解压后目录里的 `index.html` 拖到 Wallpaper Engine 编辑器的「创建壁纸」按钮上，导入并应用。[图文预览与安装说明](wallpapers/dragon-desk/)
-2. 要显示自己的用量，下载并解压采集器，双击 `Install-Companion.cmd`。这一步每台电脑只需做一次。[安装要求与卸载说明](wallpaper-companion/)
-3. 使用一次 Codex 会话后查看壁纸。以后采集器随当前用户登录待命，壁纸打开时会自动请求本机读数。
+> 用 $create-codex-wallpaper 做一张雨夜电车壁纸，车窗在左，右侧站牌显示剩余额度和会话用量。画面用暖黄色车灯和深蓝色雨幕，数字要清晰。请生成可导入小红车的 ZIP。
 
-本仓库的壁纸源码按主题放在 [wallpapers/](wallpapers/)，共用 [wallpaper-companion/](wallpaper-companion/) 中的采集器。预览图使用示例项目及用量。
+使用其他代码助手时，可以复制[通用提示词](.agents/skills/create-codex-wallpaper/references/prompt.md)。作品默认生成在你的仓库副本里。要分享时，从[壁纸投稿页](https://zianyx6.github.io/CodexWallpapers/wallpapers/submit.html)上传作品目录并发起 Pull Request。每张作品独立打包，共用同一份采集器。[投稿文件清单](wallpapers/SUBMIT.md)
 
-## 旧版插件
-
-曾用于客户端右上角的 **QuotaCorner** 已停止维护。旧版源码、安装与卸载说明、更新记录和第三方许可集中保存在[旧版归档](legacy/QuotaCorner/)。
+旧版客户端内嵌插件已停止维护。需要查旧版本或卸载时，见 [QuotaCorner 归档](legacy/QuotaCorner/)。

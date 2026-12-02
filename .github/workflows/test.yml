@@ -12,6 +12,11 @@ jobs:
           node-version: 22
       - name: Check collector and on-demand refresh
         run: node --test wallpaper-companion/collector.test.mjs wallpaper-companion/companion.test.mjs
+      - name: Validate gallery, shared dependency and wallpaper downloads
+        run: |
+          node wallpapers/build-gallery.mjs --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check-packages.py
       - name: Check wallpaper entry points and preview images
         shell: pwsh
         run: |

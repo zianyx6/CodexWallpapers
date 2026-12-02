@@ -15,7 +15,7 @@ html, body {
   width: 1672px;
   height: 941px;
   transform-origin: center;
-  background: url("assets/background-soft-v3.png") center / 100% 100% no-repeat;
+  background: var(--wallpaper-art) center / 100% 100% no-repeat;
 }
 #console {
   position: absolute;

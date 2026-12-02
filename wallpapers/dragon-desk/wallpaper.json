@@ -1,0 +1,11 @@
+{
+  "runtimeFiles": ["project.json", "index.html", "app.js", "style.css", "preview.jpg", "assets/background-soft-v3.png"],
+  "dependencies": {
+    "liveData": {
+      "id": "codexwallpapers-companion",
+      "protocol": 2,
+      "snapshotVersion": 1,
+      "optional": true
+    }
+  }
+}
